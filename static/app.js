@@ -10,8 +10,30 @@ new Vue({
     data: {
         iscard: true,
         shared: store.state,
+        nameInput: '',
     },
     methods: {
+        addManualNames: function () {
+            var names = this.nameInput.split('\n').filter(name => name.trim() !== '')
+            if (names.length === 0) {
+                alert('이름을 입력해주세요!')
+                return
+            }
+            names.forEach((name, index) => {
+                this.shared.attendees.push({
+                    id: index + 1,
+                    name: name.trim(),
+                    photo: {
+                        id: 0,
+                        photo_link: ''
+                    },
+                    won: false,
+                    picked: false
+                })
+            })
+            this.iscard = false
+            this.nameInput = ''
+        },
         fetch: function () {
             axios.get('/event')
                 .then(resp => {

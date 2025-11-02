@@ -15,7 +15,7 @@ var (
 )
 
 func init() {
-	flag.StringVar(&port, "-p", "8000", "listen port")
+	flag.StringVar(&port, "p", "8000", "listen port")
 }
 
 func main() {
@@ -53,18 +53,72 @@ func GetEventHandler(w http.ResponseWriter, r *http.Request) {
 		)
 	}
 
-	members, err := MeetupResvMembersOfLastEvent()
+	// 테스트 데이터로 임시 대체
+	testMembers := []MeetupMember{
+		{
+			Member: struct {
+				ID    int    "json:\"id\""
+				Name  string "json:\"name\""
+				Photo struct {
+					ID        int    "json:\"id\""
+					PhotoLink string "json:\"photo_link\""
+				} "json:\"photo\""
+			}{
+				ID:   1,
+				Name: "홍길동",
+			},
+			Response: "yes",
+		},
+		{
+			Member: struct {
+				ID    int    "json:\"id\""
+				Name  string "json:\"name\""
+				Photo struct {
+					ID        int    "json:\"id\""
+					PhotoLink string "json:\"photo_link\""
+				} "json:\"photo\""
+			}{
+				ID:   2,
+				Name: "김철수",
+			},
+			Response: "yes",
+		},
+		{
+			Member: struct {
+				ID    int    "json:\"id\""
+				Name  string "json:\"name\""
+				Photo struct {
+					ID        int    "json:\"id\""
+					PhotoLink string "json:\"photo_link\""
+				} "json:\"photo\""
+			}{
+				ID:   3,
+				Name: "이영희",
+			},
+			Response: "yes",
+		},
+	}
+
+	err := json.NewEncoder(w).Encode(testMembers)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		writeErrAsJSON(w, err)
 		return
 	}
-	err = json.NewEncoder(w).Encode(members)
-	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		writeErrAsJSON(w, err)
-		return
-	}
+
+	// 원래 코드 (주석 처리)
+	// members, err := MeetupResvMembersOfLastEvent()
+	// if err != nil {
+	// 	w.WriteHeader(http.StatusInternalServerError)
+	// 	writeErrAsJSON(w, err)
+	// 	return
+	// }
+	// err = json.NewEncoder(w).Encode(members)
+	// if err != nil {
+	// 	w.WriteHeader(http.StatusInternalServerError)
+	// 	writeErrAsJSON(w, err)
+	// 	return
+	// }
 }
 
 func chk(err error) {

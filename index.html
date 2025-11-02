@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <script src="https://unpkg.com/vue"> </script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/tailwindcss@^1.0/dist/tailwind.min.css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css">
@@ -22,8 +22,16 @@
                 iscard  ? 'h-24' : 'h-8',
                 iscard  ? 'w-24' : 'w-8',
                 !iscard ? 'inline-block' : '']" src="/static/img/gopher.png" alt="Gamer Gopher">
-            <button id="fetch" v-if="iscard" v-on:click="fetch"
-                class="bg-blue-500 hover:bg-blue-700 rounded text-white font-bold mt-3 px-2 py-1">추첨 시작!</button>
+            <div v-if="iscard">
+                <textarea v-model="nameInput"
+                    placeholder="이름을 입력하세요 (한 줄에 하나씩)"
+                    class="w-full mt-3 p-2 border rounded"
+                    rows="10"></textarea>
+                <button id="addManual" v-on:click="addManualNames"
+                    class="bg-green-500 hover:bg-green-700 rounded text-white font-bold mt-2 px-2 py-1 mr-2">수동 입력</button>
+                <button id="fetch" v-on:click="fetch"
+                    class="bg-blue-500 hover:bg-blue-700 rounded text-white font-bold mt-2 px-2 py-1">Meetup에서 가져오기</button>
+            </div>
             <button id="start" v-if="!iscard" v-on:click="lotto"
                 class="float-right bg-blue-500 hover:bg-blue-700 rounded text-white font-bold px-2 py-1">Pick!</button>
             <input id="count" v-if="!iscard" v-model:value="shared.count"
@@ -44,7 +52,7 @@
             </div>
         </li>
     </ul>
-    <script src=" static/app.js"> </script>
+    <script src="/static/app.js"></script>
 </body>
 
 </html>
